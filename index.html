@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="description" content="iSERVE is an upcoming AI-powered English learning platform for hospitality and restaurant service.">
+  <title>iSERVE — Coming Soon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A21CAF'/%3E%3Cpath d='M15 32v-4m8 13V23m9 24V17m9 24V23m8 13v-8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #A21CAF;
+      --secondary: #1E3A8A;
+      --background: #FAFAFA;
+      --foreground: #09090B;
+      --card: #FFFFFF;
+      --muted: #F4F4F5;
+      --muted-foreground: #52525B;
+      --border: #E4E4E7;
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--background); color: var(--foreground); }
+    svg { display: block; flex: none; }
+    .shell { width: min(1120px, calc(100% - 80px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--border); }
+    .header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--primary); color: var(--background); box-shadow: 0 2px 4px #09090b12; }
+    .brand-name { font-size: 22px; font-weight: 750; letter-spacing: -1.05px; line-height: 1; }
+    .brand-name span { color: var(--primary); }
+    .header-note { font-size: 12px; color: var(--muted-foreground); font-weight: 500; text-align: right; }
+    main { flex: 1; display: grid; align-items: center; padding-block: 62px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(32px, 6vw, 84px); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid #A21CAF30; background: #A21CAF08; color: var(--primary); border-radius: 999px; font-size: 12px; font-weight: 650; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px #A21CAF16; }
+    h1 { margin: 24px 0 20px; font-size: clamp(3rem, 5.4vw, 4.9rem); line-height: 1.04; letter-spacing: -.064em; font-weight: 750; text-wrap: balance; }
+    h1 span { display: block; color: var(--primary); }
+    .intro { max-width: 470px; margin: 0; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.75; color: var(--muted-foreground); text-wrap: pretty; }
+    .launch-note { display: flex; align-items: center; gap: 11px; margin-top: 30px; color: var(--secondary); font-weight: 600; font-size: 13px; line-height: 1.5; }
+    .launch-note svg { width: 19px; height: 19px; }
+    .preview { min-width: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--card); padding: 9px; box-shadow: 0 2px 4px #09090b05, 0 22px 65px -35px #1E3A8A35; position: relative; }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 13px 17px; }
+    .preview-title { color: var(--foreground); font-size: 13px; font-weight: 650; }
+    .preview-label { color: var(--muted-foreground); font-size: 11px; }
+    .voice-panel { background: var(--secondary); color: var(--background); border-radius: 12px; min-height: 204px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 14px; text-align: center; isolation: isolate; }
+    .voice-panel::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 48% 105%, #A21CAF65, transparent 65%), radial-gradient(#ffffff18 1px, transparent 1px); background-size: auto, 19px 19px; mask-image: linear-gradient(#000, #000); }
+    .voice-kicker { font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: #FFFFFFD9; }
+    .wave { width: min(224px, 83%); height: 77px; margin: 10px 0 5px; color: #FAFAFA; }
+    .voice-panel h2 { margin: 3px 0 0; font-size: 21px; line-height: 1.3; font-weight: 650; letter-spacing: -.035em; }
+    .voice-panel p { margin: 5px 0 0; font-size: 12px; color: #FFFFFFD9; line-height: 1.5; }
+    .activities { display: grid; gap: 8px; padding: 9px 0 0; }
+    .activity { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 11px; padding: 13px; min-width: 0; }
+    .activity-icon { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #A21CAF16; border-radius: 8px; background: #A21CAF09; color: var(--primary); flex: none; }
+    .activity:nth-child(2) .activity-icon { color: var(--secondary); background: #1E3A8A09; border-color: #1E3A8A16; }
+    .activity-icon svg { width: 19px; height: 19px; }
+    .activity-info { flex: 1; min-width: 0; }
+    .activity h3 { margin: 0 0 3px; font-size: 13px; font-weight: 650; line-height: 1.35; }
+    .activity p { margin: 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.45; }
+    .activity-number { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); flex: none; align-self: center; }
+    footer { border-top: 1px solid var(--border); }
+    .footer-inner { min-height: 74px; padding-block: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+    .footer-domain { color: var(--foreground); font-weight: 550; }
+    @media (max-width: 850px) {
+      .shell { width: min(600px, calc(100% - 48px)); }
+      .hero { grid-template-columns: 1fr; gap: 38px; }
+      main { padding-block: 48px; }
+      h1 { font-size: clamp(3rem, 8vw, 4.65rem); max-width: 570px; }
+      .intro { max-width: 530px; }
+      .preview { width: 100%; }
+    }
+    @media (max-width: 440px) {
+      .shell { width: calc(100% - 36px); }
+      .header-inner { min-height: 68px; }
+      .brand-icon { width: 36px; height: 36px; }
+      .brand-name { font-size: 20px; }
+      .header-note { font-size: 11px; max-width: 120px; }
+      main { padding-block: 38px; }
+      h1 { font-size: clamp(2.5rem, 10.2vw, 3.25rem); margin: 20px 0 16px; }
+      .intro { font-size: 15px; line-height: 1.7; }
+      .launch-note { margin-top: 23px; font-size: 12px; }
+      .preview { border-radius: 16px; padding: 7px; }
+      .preview-top { padding: 10px 9px 13px; }
+      .voice-panel { min-height: 182px; }
+      .activity { padding: 11px 9px; gap: 10px; }
+      .activity p { font-size: 11px; }
+      .footer-inner { flex-wrap: wrap; gap: 5px 16px; min-height: 0; padding-block: 16px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .wave rect { transform-box: fill-box; transform-origin: center; animation: breathe 2.8s ease-in-out infinite alternate; }
+      .wave rect:nth-child(3n) { animation-delay: -.9s; }
+      .wave rect:nth-child(3n+1) { animation-delay: -1.7s; }
+      @keyframes breathe { from { transform: scaleY(.72); } to { transform: scaleY(1); } }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell header-inner">
+      <div class="brand" aria-label="iSERVE">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 6v12M21 10v4"/></svg>
+        </div>
+        <div class="brand-name" aria-hidden="true"><span>i</span>SERVE</div>
+      </div>
+      <div class="header-note">AI English Learning</div>
+    </div>
+  </header>
+  <main>
+    <div class="shell hero">
+      <section aria-labelledby="hero-title">
+        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Coming soon</div>
+        <h1 id="hero-title">Learn. Speak.<span>Serve with confidence.</span></h1>
+        <p class="intro">An immersive, AI-powered English learning experience designed to help hospitality students build practical communication skills for real-world restaurant service.</p>
+        <div class="launch-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Currently in development. See you soon.</span>
+        </div>
+      </section>
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-top">
+          <div id="preview-title" class="preview-title">Your learning experience</div>
+          <div class="preview-label">A first look</div>
+        </div>
+        <div class="voice-panel">
+          <div class="voice-kicker">AI-powered speaking practice</div>
+          <svg class="wave" viewBox="0 0 224 77" fill="currentColor" aria-hidden="true">
+            <rect x="5" y="32" width="5" height="13" rx="2.5" opacity=".45"/><rect x="17" y="27" width="5" height="23" rx="2.5" opacity=".6"/><rect x="29" y="21" width="5" height="35" rx="2.5" opacity=".75"/><rect x="41" y="28" width="5" height="21" rx="2.5" opacity=".7"/><rect x="53" y="14" width="5" height="49" rx="2.5" opacity=".85"/><rect x="65" y="7" width="5" height="63" rx="2.5"/><rect x="77" y="20" width="5" height="37" rx="2.5"/><rect x="89" y="10" width="5" height="57" rx="2.5"/><rect x="101" y="2" width="5" height="73" rx="2.5"/><rect x="113" y="12" width="5" height="53" rx="2.5"/><rect x="125" y="20" width="5" height="37" rx="2.5"/><rect x="137" y="8" width="5" height="61" rx="2.5"/><rect x="149" y="16" width="5" height="45" rx="2.5" opacity=".85"/><rect x="161" y="26" width="5" height="25" rx="2.5" opacity=".7"/><rect x="173" y="19" width="5" height="39" rx="2.5" opacity=".75"/><rect x="185" y="29" width="5" height="19" rx="2.5" opacity=".6"/><rect x="197" y="23" width="5" height="31" rx="2.5" opacity=".5"/><rect x="209" y="33" width="5" height="11" rx="2.5" opacity=".4"/>
+          </svg>
+          <h2>Every conversation counts.</h2>
+          <p>Practice at your own pace.</p>
+        </div>
+        <div class="activities">
+          <article class="activity">
+            <div class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18l-4 3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="2.8"/></svg></div>
+            <div class="activity-info"><h3>AI Conversation</h3><p>Role-play with an AI virtual guest.</p></div><span class="activity-number" aria-hidden="true">01</span>
+          </article>
+          <article class="activity">
+            <div class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg></div>
+            <div class="activity-info"><h3>Activity</h3><p>Listen, respond, and receive feedback.</p></div><span class="activity-number" aria-hidden="true">02</span>
+          </article>
+          <article class="activity">
+            <div class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4M7 7v10M11 3v18M15 8v8M19 5v14M22 10v4"/></svg></div>
+            <div class="activity-info"><h3>Vocab Focus</h3><p>Refine your vocabulary and pronunciation.</p></div><span class="activity-number" aria-hidden="true">03</span>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <span>&copy; 2026 iSERVE. AI English Learning.</span>
+      <span class="footer-domain">i-serve.web.id</span>
+    </div>
+  </footer>
+</body>
+</html>
